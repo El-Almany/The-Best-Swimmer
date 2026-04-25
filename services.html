@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا | The Best Swimmer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="services-page">
+    <header>
+        <div class="logo">THE BEST <span>SWIMMER</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="#" id="book-now-btn" class="btn-book">احجز الآن</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="services-main">
+        <h1 class="section-title">خدماتنا الاحترافية</h1>
+        
+        <div class="accordion-container">
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion('swimming')">
+                    <span>1. تدريبات السباحة</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div id="swimming" class="accordion-content">
+                    <div class="sub-service">
+                        <h3><i class="fas fa-map-marker-alt"></i> أماكن التدريب</h3>
+                        <div class="location-box">
+                            <h4>مركز شباب ناصر بملوي</h4>
+                            <div class="image-gallery">
+                                <img src="image19.webp" alt="ناصر 1" onclick="openModal(this.src)">
+                                <img src="image20.webp" alt="ناصر 2" onclick="openModal(this.src)">
+                                <img src="image21.webp" alt="ناصر 3" onclick="openModal(this.src)">
+                                <img src="image22.webp" alt="ناصر 4" onclick="openModal(this.src)">
+                                <img src="image23.webp" alt="ناصر 5" onclick="openModal(this.src)">
+                            </div>
+                        </div>
+                        <div class="location-box">
+                            <h4>جاردينيا بديرمواس</h4>
+                            <div class="image-gallery">
+                                <img src="image24.webp" alt="جاردينيا 1" onclick="openModal(this.src)">
+                                <img src="image25.webp" alt="جاردينيا 2" onclick="openModal(this.src)">
+                                <img src="image26.webp" alt="جاردينيا 3" onclick="openModal(this.src)">
+                                <img src="image27.webp" alt="جاردينيا 4" onclick="openModal(this.src)">
+                                <img src="image28.webp" alt="جاردينيا 5" onclick="openModal(this.src)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-service">
+                        <h3><i class="fas fa-swimmer"></i> أنواع تدريب السباحة</h3>
+                        <div class="training-types">
+                            <div class="type-card">
+                                <h5>تدريب مجموعات</h5>
+                                <p>من 5 إلى 8 متدربين</p>
+                                <a href="#" class="btn-book whatsapp-dynamic-link">احجز الآن</a>
+                            </div>
+                            <div class="type-card">
+                                <h5>برايفت درجة ثانية</h5>
+                                <p>من 1 إلى 3 أو 4 متدربين</p>
+                                <a href="#" class="btn-book whatsapp-dynamic-link">احجز الآن</a>
+                            </div>
+                            <div class="type-card">
+                                <h5>برايفت درجة أولى</h5>
+                                <p>متدرب واحد فقط (تركيز كامل)</p>
+                                <a href="#" class="btn-book whatsapp-dynamic-link">احجز الآن</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-service coaches-section">
+                        <h3><i class="fas fa-user-tie"></i> طاقم التدريب</h3>
+                        <p class="coaches-intro">نخبة من المدربين المتخصصين بخبرة لا تقل عن 4 سنوات في التدريب والإنقاذ.</p>
+                        <div class="coaches-grid">
+                            <div class="coach-card">
+                                <div class="coach-icon"><i class="fas fa-medal"></i></div>
+                                <h4>Cap Yossif Magdy</h4>
+                                <p>مدرب سباحة متخصص</p>
+                                <span>خبرة 4 سنوات +</span>
+                            </div>
+                            <div class="coach-card">
+                                <div class="coach-icon"><i class="fas fa-swimmer"></i></div>
+                                <h4>كباتن الأكاديمية</h4>
+                                <p>فريق من المتخصصين</p>
+                                <span>خبرة وكفاءة عالية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion('hijama')">
+                    <span>2. الحجامة العلاجية والوقائية</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div id="hijama" class="accordion-content">
+                    <div class="sub-service">
+                        <h3><i class="fas fa-notes-medical"></i> ما هي الحجامة؟</h3>
+                        <p>الحجامة هي وسيلة علاجية قديمة تعتمد على سحب الدم الزائد من الجسم عن طريق كؤوس مفرغة، مما يساعد على تنشيط الدورة الدموية وتعزيز المناعة.</p>
+                    </div>
+
+                    <div class="sub-service" style="margin-top:15px;">
+                        <h3><i class="fas fa-check-circle"></i> فوائد الجلسات لدينا:</h3>
+                        <ul style="list-style: none; padding-right: 20px; color: #555;">
+                            <li><i class="fas fa-star" style="color: #2eaadc;"></i> تخفيف آلام الظهر والمفاصل والعضلات.</li>
+                            <li><i class="fas fa-star" style="color: #2eaadc;"></i> تحسين جودة النوم وعلاج الأرق.</li>
+                            <li><i class="fas fa-star" style="color: #2eaadc;"></i> تنشيط الدورة الدموية وتخليص الجسم من السموم.</li>
+                        </ul>
+                    </div>
+
+                    <div class="image-gallery">
+                        <img src="image100.jpg" alt="حجامة 1" onclick="openModal(this.src)">
+                        <img src="image101.jpg" alt="حجامة 2" onclick="openModal(this.src)">
+                        <img src="image102.jfif" alt="حجامة 3" onclick="openModal(this.src)">
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="#" class="btn-book whatsapp-dynamic-link">احجز جلسة حجامة الآن</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion('massage')">
+                    <span>3. التدليك</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div id="massage" class="accordion-content">
+                    <p>استمتع بجلسات تدليك استرخائية وعلاجية لراحة جسدك وتجديد نشاطك.</p>
+                    <a href="#" class="btn-book whatsapp-dynamic-link" style="margin-top:10px;">احجز الآن</a>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion('physio')">
+                    <span>4. العلاج الطبيعي الشامل</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div id="physio" class="accordion-content">
+                    <div class="sub-service">
+                        <h3><i class="fas fa-user-md"></i> الطاقم الطبي</h3>
+                        <div class="coaches-grid">
+                            <div class="coach-card doctor-card">
+                                <div class="coach-icon"><i class="fas fa-user-doctor"></i></div>
+                                <h4>د. إسماعيل يوسف</h4>
+                                <p>استشاري العلاج الطبيعي</p>
+                                <span>متخصص خبرة 10 سنوات +</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-service" style="margin-top:20px;">
+                        <h3><i class="fas fa-house-chimney"></i> مكان تقديم الخدمة</h3>
+                        <div class="location-box" style="background: #eef9ff; padding: 15px; border-radius: 8px; border-right: 5px solid #002b5b;">
+                            <p><strong>الخيار الأول:</strong> المركز الخاص بنا.</p>
+                            <p><strong>الخيار الثاني:</strong> <span style="color: #2eaadc;">زيارة منزلية (المنزل الخاص بالعميل)</span> لضمان الراحة التامة.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="btn-book whatsapp-dynamic-link" style="margin-top:15px;">احجز موعد كشف</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <a href="#" id="whatsapp-link" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="fullImage">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

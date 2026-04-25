@@ -1,0 +1,375 @@
+/* --- إعدادات عامة --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    overflow-x: hidden;
+    direction: rtl; /* لضمان اتجاه الصفحة العربي */
+}
+
+/* --- الهيدر (رجعناه زي الأول بالظبط) --- */
+header {
+    background: rgba(0, 43, 91, 0.95);
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.logo { font-size: 1.8rem; font-weight: 900; }
+.logo span { color: #2eaadc; }
+
+nav ul { display: flex; list-style: none; align-items: center; }
+nav ul li { margin-left: 25px; } /* المسافة بين العناصر */
+nav ul li a { color: white; text-decoration: none; font-weight: bold; transition: 0.3s; }
+nav ul li a:hover { color: #2eaadc; }
+
+/* القائمة المنسدلة */
+.dropdown { position: relative; }
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 1100;
+    border-radius: 8px;
+    top: 100%;
+    right: 0;
+}
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content a {
+    color: #002b5b !important;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: right;
+}
+.dropdown-content a:hover { background-color: #2eaadc; color: white !important; }
+
+/* --- السلايدر والتأثيرات المضيئة (رجعنا الـ Neon وتأثير الكتابة) --- */
+.hero-slider {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.slide.active { opacity: 1; z-index: 1; }
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    text-align: center;
+}
+
+/* النص المضيء (Neon Effect) */
+.neon-text {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 
+        0 0 7px #fff,
+        0 0 21px #2eaadc,
+        0 0 42px #2eaadc,
+        0 0 102px #2eaadc;
+    margin-bottom: 20px;
+    min-height: 1.2em; /* عشان الصفحة متهزش وهي بتكتب */
+}
+
+#typing-subtitle {
+    font-size: 1.8rem;
+    color: #2eaadc;
+    font-weight: bold;
+    min-height: 1.2em;
+}
+
+/* --- صفحة الخدمات (الأكورديون الشغال) --- */
+.services-main { padding: 120px 10% 50px; text-align: center; }
+.accordion-container { max-width: 900px; margin: 0 auto; text-align: right; }
+.accordion-item { background: #fff; margin-bottom: 15px; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+.accordion-header { 
+    width: 100%; padding: 20px; background: #002b5b; color: #fff; border: none; 
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer; 
+    font-size: 1.2rem; font-weight: bold; 
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.5s ease-out;
+    background: #f9f9f9;
+}
+
+.accordion-content.active {
+    max-height: 2000px;
+    padding: 20px;
+}
+
+/* معرض الصور */
+.image-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 15px; }
+.image-gallery img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 2px solid #2eaadc; cursor: pointer; }
+
+/* --- الأزرار وواتساب --- */
+.btn-book {
+    background: linear-gradient(135deg, #2eaadc, #002b5b);
+    color: #fff !important;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.whatsapp-float {
+    position: fixed; width: 65px; height: 65px; bottom: 30px; left: 30px;
+    background: #25d366; color: white; border-radius: 50px;
+    display: flex; justify-content: center; align-items: center; font-size: 35px; z-index: 2000;
+}
+
+/* نافذة الصور */
+.modal {
+    display: none; position: fixed; z-index: 3000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9); align-items: center; justify-content: center;
+}
+.modal-content { max-width: 80%; max-height: 80%; border-radius: 10px; }
+.close-modal { position: absolute; top: 30px; right: 35px; color: white; font-size: 40px; cursor: pointer; }
+
+/* الموبايل */
+@media (max-width: 768px) {
+    .neon-text { font-size: 2.5rem; }
+    #typing-subtitle { font-size: 1.2rem; }
+    nav ul { display: none; }
+}
+/* تمييز كارت الدكتور */
+.doctor-card {
+    border: 2px solid #002b5b !important;
+    background-color: #f8fdff;
+}
+
+.doctor-card .coach-icon {
+    color: #2eaadc;
+}
+
+.doctor-card h4 {
+    color: #002b5b;
+    font-weight: 900;
+}
+
+/* تنسيق إضافي لعنوان المكان */
+.location-box p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+/* --- تنسيقات كروت الأطباء والمدربين (ضفها في آخر ملف style.css) --- */
+
+.coaches-section {
+    margin-top: 30px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.coaches-intro {
+    color: #555;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.coaches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.coach-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    border: 1px solid #2eaadc;
+    transition: 0.3s ease-in-out;
+}
+
+.coach-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(46, 170, 220, 0.2);
+}
+
+.coach-icon {
+    font-size: 3rem;
+    color: #002b5b;
+    margin-bottom: 15px;
+}
+
+.coach-card h4 {
+    color: #002b5b;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    font-weight: 900;
+}
+
+.coach-card p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.coach-card span {
+    display: inline-block;
+    background: #2eaadc;
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* تمييز كارت الدكتور إسماعيل */
+.doctor-card {
+    border: 2px solid #002b5b !important;
+    background-color: #f0faff;
+}
+
+.doctor-card .coach-icon {
+    color: #2eaadc;
+}
+
+.doctor-card span {
+    background: #002b5b; /* تمييز لون الخبرة للأطباء */
+}
+
+/* تنسيق صندوق الموقع (المنزل/المركز) */
+.location-box {
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.location-box h4 {
+    color: #002b5b;
+    margin-bottom: 10px;
+}
+/* تنسيق القوائم داخل الأكورديون */
+.accordion-content ul li {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.accordion-content p {
+    color: #444;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+
+.sub-service h3 {
+    color: #002b5b;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+    border-right: 4px solid #2eaadc;
+    padding-right: 10px;
+}
+/* --- إعدادات الشاشات الصغيرة (Responsive Design) --- */
+
+@media (max-width: 768px) {
+    /* 1. الهيدر والقائمة */
+    header {
+        flex-direction: column; /* ترتيب اللوجو فوق القائمة */
+        padding: 10px;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        gap: 10px;
+    }
+
+    nav ul li {
+        margin-left: 10px;
+        font-size: 0.9rem;
+    }
+
+    /* 2. السلايدر (تقليل الارتفاع في الموبايل) */
+    .hero-slider {
+        height: 60vh;
+    }
+
+    .neon-text {
+        font-size: 1.8rem;
+    }
+
+    /* 3. الجاليري (عرض صورتين بدل كتير بجانب بعض) */
+    .image-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+    }
+
+    /* 4. كروت المدربين */
+    .coaches-grid {
+        grid-template-columns: 1fr; /* كارت واحد في الصف */
+    }
+
+    /* 5. الأكورديون */
+    .accordion-header {
+        font-size: 1rem;
+        padding: 12px;
+    }
+
+    /* 6. زرار الواتساب العائم (تصغيره شوية) */
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        left: 20px;
+        font-size: 25px;
+    }
+}
+
+/* للشاشات الصغيرة جداً (أقل من 480px) */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.4rem;
+    }
+    
+    .btn-book {
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+}
